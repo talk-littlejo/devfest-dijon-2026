@@ -1,0 +1,613 @@
+/*
+ * Thème « DevFest Dijon × FrankenPHP »
+ * - DevFest Dijon : magenta, jaune, police pixel, ombres pixel sans flou
+ * - Frankenstein : vert FrankenPHP, coutures (cicatrices) sous les titres
+ * - fond blanc pour la lisibilité en salle
+ */
+
+/* ================= polices (locales, pas de réseau en salle) ================= */
+
+@font-face {
+    font-family: "Bitcount Grid Single";
+    src: url(fonts/bitcount-grid-single-latin.woff2) format("woff2-variations");
+    font-weight: 100 900;
+    font-display: block;
+}
+
+@font-face {
+    font-family: "Noto Sans";
+    src: url(fonts/noto-sans-latin-400.woff2) format("woff2");
+    font-weight: 400;
+    font-display: block;
+}
+
+@font-face {
+    font-family: "Noto Sans";
+    src: url(fonts/noto-sans-latin-700.woff2) format("woff2");
+    font-weight: 700;
+    font-display: block;
+}
+
+:root {
+    /* palette DevFest Dijon */
+    --devfest-magenta: #c2456a;
+    --devfest-magenta-dark: #9a1a41;
+    --devfest-yellow: #ffd93d;
+    --devfest-ink: #212121;
+    --devfest-gray: #717171;
+    --devfest-light: #f7f7f7;
+
+    /* palette Frankenstein / FrankenPHP */
+    --franken-green: #b3d133;
+    --franken-green-dark: #5f7a12;
+
+    --pixel-shadow: 8px 8px 0 0 var(--devfest-magenta-dark);
+    --radius: 3px;
+
+    /* couture : un trait + des points de suture */
+    --stitches:
+        linear-gradient(var(--devfest-ink), var(--devfest-ink)) center / 100% 4px no-repeat,
+        repeating-linear-gradient(90deg, transparent 0 10px, var(--devfest-ink) 10px 14px, transparent 14px 28px) center / 100% 22px no-repeat;
+
+    /* grain « dithering » 8-bit du site DevFest */
+    --dither-grain:
+        linear-gradient(45deg, rgb(0 0 0 / 15%) 25%, transparent 25% 75%, rgb(0 0 0 / 15%) 75%) 0 0 / 6px 6px,
+        linear-gradient(45deg, rgb(0 0 0 / 15%) 25%, transparent 25% 75%, rgb(0 0 0 / 15%) 75%) 3px 3px / 6px 6px;
+
+    /* variables Slidesk */
+    --sd-heading1-size: 5.6vw;
+    --sd-heading1-line-height: 1.1;
+    --sd-heading2-size: 3.8vw;
+    --sd-heading2-line-height: 1.15;
+    --sd-text-size: 2.1vw;
+    --sd-text-line-height: 1.4;
+    --sd-caption-font-size: 1.1vw;
+    --sd-caption-line-height: 1;
+
+    --sd-background-color: #ffffff;
+    --sd-heading-color: var(--devfest-magenta-dark);
+    --sd-text-color: var(--devfest-ink);
+    --sd-primary-color: var(--devfest-magenta);
+    --sd-caption-color: var(--devfest-gray);
+    --sd-caption-bgcolor: rgba(255, 255, 255, 0.85);
+
+    /* SpeakerView (reste sombre : c'est l'écran de l'orateur) */
+    --sd-sv-timer-size: 80px;
+    --sd-sv-text-size: 40px;
+    --sd-sv-text-line-height: 1.25;
+    --sd-sv-background-color: #1c1c1c;
+    --sd-sv-text-color: rgba(255, 255, 255, 0.9);
+}
+
+/* ================= base ================= */
+
+.sd-app {
+    font-family: "Noto Sans", sans-serif;
+    background-color: var(--sd-background-color);
+}
+
+.sd-slide :is(h1, h2) {
+    font-family: "Bitcount Grid Single", monospace;
+    font-variation-settings: "ELSH" 50;
+    font-weight: 500;
+}
+
+/* couture Frankenstein sous chaque titre de slide */
+.sd-slide h2::after {
+    content: "";
+    display: block;
+    width: 14vw;
+    height: 22px;
+    margin: 2.2vh auto 0;
+    background: var(--stitches);
+}
+
+/* mot mis en avant : vert FrankenPHP (assombri pour rester lisible sur blanc) */
+.sd-slide strong {
+    font-weight: 700;
+    color: var(--franken-green-dark);
+}
+
+/* petit badge DevFest en bas à droite */
+.sd-slide::after {
+    content: "DevFest Dijon 2026";
+    position: absolute;
+    right: 2vw;
+    bottom: 1.6vw;
+    font-family: "Bitcount Grid Single", monospace;
+    font-size: 1vw;
+    color: var(--devfest-magenta);
+    letter-spacing: 0.05em;
+}
+
+/* ================= couverture / fin ================= */
+
+.cover {
+    background: var(--dither-grain), var(--devfest-magenta);
+    color: #fff;
+
+    h1,
+    h2 {
+        color: #fff;
+        text-shadow: 6px 6px 0 var(--devfest-magenta-dark);
+        margin-left: 0;
+    }
+
+    /* couture verte façon cicatrice de Frankenstein */
+    h1::after,
+    h2::after {
+        content: "";
+        display: block;
+        width: 22vw;
+        height: 22px;
+        margin: 3vh auto 0;
+        background:
+            linear-gradient(var(--franken-green), var(--franken-green)) center / 100% 4px no-repeat,
+            repeating-linear-gradient(90deg, transparent 0 10px, var(--franken-green) 10px 14px, transparent 14px 28px) center / 100% 22px no-repeat;
+    }
+
+    p,
+    a {
+        color: #fff;
+    }
+
+    strong {
+        background: none;
+        color: var(--devfest-yellow);
+    }
+
+    &::after {
+        content: none;
+    }
+
+    .event {
+        font-family: "Bitcount Grid Single", monospace;
+        font-size: 2vw;
+        color: var(--devfest-yellow);
+    }
+
+    .subtitle {
+        font-size: 1.6vw;
+        color: rgba(255, 255, 255, 0.9);
+    }
+}
+
+/* ================= chapitres ================= */
+
+.chapter {
+    h2 {
+        color: var(--sd-primary-color);
+    }
+}
+
+/* ================= speaker ================= */
+
+.speaker {
+    img {
+        border: 4px solid var(--devfest-ink);
+        border-radius: var(--radius);
+        box-shadow: var(--pixel-shadow);
+    }
+
+    /* photo et texte regroupés au centre, au lieu de deux moitiés d'écran */
+    .split {
+        justify-content: center;
+        align-items: center;
+        gap: 4vw;
+    }
+
+    .split > .left,
+    .split > .right {
+        flex: 0 0 auto;
+    }
+
+    .split > .right {
+        text-align: left;
+    }
+
+    .sd-img {
+        margin: 0;
+    }
+
+    .sd-img img {
+        width: 16vw !important;
+        height: 16vw !important;
+        padding: 0;
+    }
+}
+
+/* ================= slide speaker aux couleurs de Vates ================= */
+
+@font-face {
+    font-family: "Poppins";
+    src: url(fonts/poppins-latin-400.woff2) format("woff2");
+    font-weight: 400;
+    font-display: block;
+}
+
+@font-face {
+    font-family: "Poppins";
+    src: url(fonts/poppins-latin-700.woff2) format("woff2");
+    font-weight: 700;
+    font-display: block;
+}
+
+.vates {
+    --vates-night: #141228;
+    --vates-red: #be1621;
+    --vates-purple: #8f84ff;
+    --vates-cream: #fffce4;
+
+    background: url(vates-stars.webp) repeat center top, var(--vates-night);
+    color: #fff;
+    font-family: "Poppins", sans-serif;
+
+    h2 {
+        font-family: "Poppins", sans-serif;
+        font-weight: 700;
+        color: #fff;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+    }
+
+    /* trait violet à la place de la couture Frankenstein */
+    h2::after {
+        width: 8vw;
+        height: 6px;
+        background: var(--vates-purple);
+        border-radius: 3px;
+    }
+
+    /* photo ronde cerclée de violet */
+    .sd-img img {
+        border-radius: 50%;
+        border: 6px solid var(--vates-purple);
+        box-shadow: 0 0 0 12px rgba(143, 132, 255, 0.25);
+        background: none;
+    }
+
+    .role {
+        font-size: 2.6vw;
+        margin: 1.2vh 0;
+        color: var(--vates-cream);
+    }
+
+    strong {
+        color: var(--vates-red);
+        font-weight: 700;
+    }
+
+    &::after {
+        color: var(--vates-purple);
+    }
+}
+
+/* ================= diagrammes et images ================= */
+
+.sd-img {
+    margin: 2vh auto;
+
+    img {
+        max-height: 72vh;
+        background: #fff;
+        border: 3px solid var(--devfest-ink);
+        border-radius: var(--radius);
+        box-shadow: var(--pixel-shadow);
+        padding: 1vh 1vw;
+    }
+
+    figcaption {
+        display: none;
+    }
+}
+
+/* schéma en calques superposés, révélés avec sbs :
+   <div class="layers"><div>!image(base)</div><div class="step">!image(calque)</div>…</div>
+   les calques gardent bordure et padding (transparents) pour rester alignés */
+.layers {
+    display: grid;
+    justify-items: center;
+}
+
+.layers > * {
+    grid-area: 1 / 1;
+}
+
+.layers .step .sd-img img {
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+}
+
+/* image sans cadre (logos) : !image(path, alt, w, h, plain) */
+.sd-img.plain img,
+.sd-img img.plain,
+.plain .sd-img img {
+    border: none;
+    box-shadow: none;
+    padding: 0;
+}
+
+/* GIF animé : !image(assets/gifs/x.gif, alt, w, h, gif)
+   même hauteur pour tous (certains GIF font 200 px), ratio conservé */
+.sd-img.gif img,
+.sd-img img.gif,
+.gif .sd-img img {
+    width: auto !important;
+    height: 42vh !important;
+    max-width: 60vw;
+    max-height: 42vh;
+    object-fit: contain;
+    padding: 0;
+    box-shadow: 8px 8px 0 0 var(--franken-green);
+}
+
+/* ================= code ================= */
+
+pre {
+    font-size: 1.5vw;
+    line-height: 1.45;
+    margin: 1.5vh auto;
+    background-color: var(--devfest-light);
+    color: var(--devfest-ink);
+    padding: 1.4vh 1.8vw;
+    border: 3px solid var(--devfest-ink);
+    border-radius: var(--radius);
+    box-shadow: 8px 8px 0 0 var(--franken-green);
+    overflow: auto;
+}
+
+code {
+    font-family: "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+}
+
+p code,
+li code {
+    background: var(--devfest-light);
+    border: 2px solid var(--devfest-ink);
+    padding: 0.05em 0.4em;
+    border-radius: var(--radius);
+    font-size: 0.85em;
+    color: var(--devfest-ink);
+}
+
+/* ================= listes ================= */
+
+ul,
+ol {
+    line-height: 1.6;
+}
+
+ul li::marker {
+    color: var(--devfest-magenta);
+}
+
+/* ================= blocs ================= */
+
+blockquote {
+    background-color: var(--devfest-light);
+    border: 3px solid var(--devfest-ink);
+    box-shadow: var(--pixel-shadow);
+    padding: 1.4vh 1.6vw;
+    border-radius: var(--radius);
+    font-size: 1.5vw;
+}
+
+.caption {
+    font-size: 1.5vw;
+    color: var(--devfest-gray);
+}
+
+/* ================= étiquettes pour / contre (solutions) ================= */
+
+/* schéma un peu plus petit pour laisser la place aux étiquettes */
+.tagged .sd-img img {
+    max-height: 56vh;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.6vw;
+    margin: 1vh 0 0;
+}
+
+.tag {
+    font-size: 1.6vw;
+    font-weight: 700;
+    padding: 0.6vh 1.2vw;
+    border: 3px solid var(--devfest-ink);
+    border-radius: var(--radius);
+}
+
+.tag.con {
+    background: #fde8ee;
+    color: var(--devfest-magenta-dark);
+    box-shadow: 5px 5px 0 0 var(--devfest-magenta-dark);
+}
+
+.tag.pro {
+    background: #f4f9dc;
+    color: var(--franken-green-dark);
+    box-shadow: 5px 5px 0 0 var(--franken-green-dark);
+}
+
+/* ================= tableau « HTTP intégré » (conclusion) ================= */
+
+table.langs {
+    border-collapse: collapse;
+    font-size: 1.6vw;
+    line-height: 1.25;
+    border: 3px solid var(--devfest-ink);
+    border-radius: var(--radius);
+    box-shadow: var(--pixel-shadow);
+
+    th {
+        background: var(--devfest-magenta);
+        color: #fff;
+        font-family: "Bitcount Grid Single", monospace;
+        font-weight: 500;
+        padding: 0.8vh 1.6vw;
+        text-align: left;
+    }
+
+    td {
+        padding: 0.5vh 1.6vw;
+        border-top: 1px solid #ddd;
+    }
+
+    td:last-child,
+    th:last-child {
+        text-align: center;
+    }
+
+    td:first-child {
+        font-weight: 700;
+    }
+
+    tr.php td {
+        background: #fde8ee;
+        color: var(--devfest-magenta-dark);
+    }
+
+    tr.franken td {
+        background: #f4f9dc;
+        color: var(--franken-green-dark);
+        font-weight: 700;
+        border-top: 3px solid var(--franken-green-dark);
+    }
+}
+
+/* ================= templates ================= */
+
+.split {
+    display: flex;
+    gap: 3vw;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+}
+
+.split > .left,
+.split > .right {
+    flex: 1;
+    min-width: 0;
+}
+
+/* slides de section (@gouz/mid-cover-*) : photo bord à bord */
+.sd-slide:has(> .mid-cover-left),
+.sd-slide:has(> .mid-cover-right) {
+    padding: 0;
+}
+
+.mid-cover-left > .text,
+.mid-cover-right > .text {
+    padding: 0 3vw;
+    text-align: center;
+}
+
+.mid-cover-left > .img {
+    border-right: 6px solid var(--devfest-ink);
+}
+
+.mid-cover-right > .img {
+    border-left: 6px solid var(--devfest-ink);
+}
+
+/* ================= slide finale : contacts + feedback ================= */
+
+.cover .outro {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5vw;
+    margin-top: 3vh;
+}
+
+.cover .contacts {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    text-align: left;
+    font-size: 1.9vw;
+    line-height: 1.9;
+
+    li {
+        display: flex;
+        align-items: center;
+        gap: 1.2vw;
+    }
+
+    .icon {
+        flex: 0 0 auto;
+        width: 2.6vw;
+        height: 2.6vw;
+        color: #fff;
+    }
+
+    /* avatar du blog (favicon) : rond, sans le cadre des images */
+    .icon.avatar {
+        border-radius: 50%;
+        background: #fff;
+    }
+}
+
+.cover .feedback {
+    background: #fff;
+    color: var(--devfest-ink);
+    border: 4px solid var(--devfest-ink);
+    border-radius: var(--radius);
+    box-shadow: 8px 8px 0 0 var(--franken-green);
+    padding: 1.6vh 1.6vw;
+    text-align: center;
+
+    p {
+        color: var(--devfest-ink);
+        margin: 0.6vh 0;
+    }
+
+    .feedback-title {
+        font-family: "Bitcount Grid Single", monospace;
+        font-size: 1.8vw;
+        color: var(--devfest-magenta-dark);
+    }
+
+    img {
+        display: block;
+        width: 13vw;
+        height: 13vw;
+        margin: 1vh auto;
+        /* QR code OpenFeedback à fond transparent : fond blanc + marge (quiet zone) */
+        box-sizing: content-box;
+        padding: 1vw;
+        background: #fff;
+    }
+
+    .feedback-url {
+        font-family: "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+        font-size: 1.3vw;
+        font-weight: 700;
+    }
+
+    /* sinon blanc sur blanc (.cover a) */
+    .feedback-url a {
+        color: var(--devfest-magenta-dark);
+        text-decoration: none;
+    }
+}
+
+.cover .credits {
+    position: absolute;
+    bottom: 2vh;
+    left: 0;
+    right: 0;
+    font-size: 0.9vw;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/* slide « contexte » : capture d'écran bord à bord à gauche */
+.context .role {
+    font-size: 2.6vw;
+    margin: 1.2vh 0;
+}

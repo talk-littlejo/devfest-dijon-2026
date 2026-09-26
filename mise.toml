@@ -1,0 +1,22 @@
+[tools]
+bun = "latest"
+
+[tasks.serve]
+description = "Lance le serveur http://localhost:1337 (live reload)"
+run = "bunx slidesk ."
+
+[tasks.speaker]
+description = "Serveur + vue orateur (notes, timer) http://localhost:1337/notes.html"
+run = "bunx slidesk -n speaker"
+
+[tasks.export]
+description = "Génère le HTML statique dans public/"
+run = "bunx slidesk save -t public ."
+
+[tasks.pdf]
+description = "Exporte le talk en PDF (nécessite Chrome/Chromium)"
+run = "bunx slidesk export -t pdf -o public/talk.pdf ."
+
+[tasks.clean]
+description = "Supprime les exports"
+run = "rm -rf public"

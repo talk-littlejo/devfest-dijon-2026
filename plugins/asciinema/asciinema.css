@@ -1,0 +1,74 @@
+/* Rendu repris de caddyserver.com (resources/css/marketing.css) */
+
+@font-face {
+    font-family: "JetBrains Mono";
+    src: url(jetbrains-mono-regular.woff2) format("woff2");
+    font-weight: 400;
+    font-display: block;
+}
+
+@font-face {
+    font-family: "JetBrains Mono";
+    src: url(jetbrains-mono-bold.woff2) format("woff2");
+    font-weight: 700;
+    font-display: block;
+}
+
+/* vue en perspective, tournée vers le texte de la slide */
+.asciinema {
+    width: 100%;
+    perspective: 1500px;
+    text-align: left;
+}
+
+.asciinema > .ap-wrapper {
+    transform: rotateY(-25deg);
+}
+
+/* terminal à gauche du texte : on tourne dans l'autre sens */
+.split > .left .asciinema > .ap-wrapper {
+    transform: rotateY(25deg);
+}
+
+.asciinema div.ap-wrapper div.ap-player {
+    border-radius: 10px;
+    box-shadow: 10px 10px 15px rgba(0, 0, 0, 0.25);
+    /* Caddy : noir à 70 % sur son fond bleu nuit ; ici rendu opaque,
+       sinon le fond clair de la slide donnerait un terminal gris */
+    background: #040e14 linear-gradient(135deg, transparent 0%, rgb(200 200 200 / 0.25) 46%, rgb(200 200 200 / 0.15) 46.5%, transparent 100%);
+    color: #fff;
+}
+
+.split > .left .asciinema div.ap-wrapper div.ap-player {
+    box-shadow: -10px 10px 15px rgba(0, 0, 0, 0.25);
+}
+
+.asciinema .ap-player pre.ap-terminal {
+    font-family: "JetBrains Mono", monospace;
+    border-color: transparent;
+    background-color: transparent;
+}
+
+/* image affichée par-dessus le terminal à un moment de l'enregistrement (data-overlay) */
+.asciinema-overlay-host {
+    position: relative;
+}
+
+.asciinema-overlay-host > .asciinema-overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 85%;
+    transform: translate(-50%, -50%) scale(0.9);
+    border: 3px solid #212121;
+    border-radius: 6px;
+    box-shadow: 10px 10px 15px rgba(0, 0, 0, 0.35);
+    opacity: 0;
+    transition: opacity 0.4s, transform 0.4s;
+    pointer-events: none;
+}
+
+.asciinema-overlay-host > .asciinema-overlay.visible {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+}
