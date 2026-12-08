@@ -23,7 +23,7 @@ jobs:
       - uses: oven-sh/setup-bun@v2
 
       - name: Build static slides
-        run: bunx slidesk@2.22.2 save -t public .
+        run: bunx slidesk@2.26.4 save -t public .
 
       - uses: actions/configure-pages@v5
 
